@@ -1,7 +1,6 @@
 pandas
 scikit-learn
 mlflow
-zenml
 fastapi
 uvicorn
 joblib
