@@ -21,12 +21,12 @@ def run_training_pipeline():
     
     with mlflow.start_run():
         # Étape 1: Ingestion des données
-        print("📥 Ingestion des données...")
+        print("Loading data...")
         df = ingest_data()
         mlflow.log_param("dataset_rows", len(df))
         
         # Étape 2: Prétraitement
-        print("🔄 Prétraitement des données...")
+        print("Preprocessing data...")
         X_train, X_test, y_train, y_test, vectorizer = preprocess_text(df)
         mlflow.log_param("train_size", X_train.shape[0])
         mlflow.log_param("test_size", X_test.shape[0])
@@ -39,11 +39,11 @@ def run_training_pipeline():
         mlflow.log_artifact(vectorizer_path)
         
         # Étape 3: Entraînement
-        print("🚀 Entraînement du modèle...")
+        print("Training model...")
         model = train_model(X_train, y_train)
         
         # Étape 4: Évaluation
-        print("📊 Évaluation du modèle...")
+        print("Evaluating model...")
         metrics = evaluate_model(model, X_test, y_test)
         
         # Logger les métriques
@@ -61,7 +61,7 @@ def run_training_pipeline():
         joblib.dump(model, model_path)
         mlflow.log_artifact(model_path)
         
-        print("✅ Pipeline complété avec succès!")
+        print("Pipeline completed successfully!")
         print(f"Model URI: {mlflow.get_artifact_uri('model')}")
 
 if __name__ == "__main__":
